@@ -5,16 +5,81 @@ from langchain_core.prompts import PromptTemplate
 
 load_dotenv()
 
+st.set_page_config(
+    page_title='Research AI',
+    page_icon="📚",
+    layout="wide"
+)
+
+# Custom CSS
+st.markdown("""
+<style>
+    .main {
+        background-color: #0e1117;
+    }
+
+    .block-container {
+        padding-top: 2rem;
+        max-width: 1000px;
+    }
+
+    .hero {
+        text-align: center;
+        padding: 30px 10px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+        font-weight: 700;
+        color: #000000;
+    }
+
+    .hero p {
+        color: #a0aec0;
+        font-size: 17px;
+    }
+
+    .stButton > button {
+        width: 100%;
+        border-radius: 10px;
+        height: 48px;
+        background-color: #6366f1;
+        color: white;
+        font-weight: 600;
+        border: none;
+    }
+
+    .stButton > button:hover {
+        background-color: #4f46e5;
+        color: white;
+    }
+</style>
+""", unsafe_allow_html=True)
+
 model = GoogleGenerativeAI(model='gemini-helium')
 
-st.header("Research Tool")
+# Header
+st.markdown("""
+<div class="hero">
+    <h1>📚 ResearchAI</h1>
+    <p>Understand complex research papers, simplified.</p>
+</div>
+""", unsafe_allow_html=True)
+
+st.divider()
+
+st.subheader("Configure your research")
+
+col1, col2 = st.columns(2)
 
 # inputs to be taken from user
-paper_input = st.selectbox("Select Research paper name",["Attention is All You Need","BERT: Pre-training of Deep Bidirectional Transformers", "GPT-3: Language Models are Few-Shot Learners", "Diffusion Models Beat GANs on Image Synthesis"])
+with col1:
+    paper_input = st.selectbox("Select Research paper name",["Attention is All You Need","BERT: Pre-training of Deep Bidirectional Transformers", "GPT-3: Language Models are Few-Shot Learners", "Diffusion Models Beat GANs on Image Synthesis"])
 
-style_input = st.selectbox("Select Explanation Style", ["Beginner-Friendly", "Technical", "Code- Oriented", "Mathematical"])
+    style_input = st.selectbox("Select Explanation Style", ["Beginner-Friendly", "Technical", "Code- Oriented", "Mathematical"])
 
-length_input = st.selectbox("Select Explanation Length", ["Short (1-2 paragraphs)", "Medium (3-5 paragraphs)", "Long (detailed explanation)"])
+with col2:
+    length_input = st.selectbox("Select Explanation Length", ["Short (1-2 paragraphs)", "Medium (3-5 paragraphs)", "Long (detailed explanation)"])
 
 template = PromptTemplate(
     template="""
@@ -41,6 +106,7 @@ prompt = template.invoke({
     'length_input':length_input
 })
 
-if st.button("Summarize"):
+if st.button("✨ Generate Research Summary"):
+    
     result = model.invoke(prompt)
     st.write(result)
