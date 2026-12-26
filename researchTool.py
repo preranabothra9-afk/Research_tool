@@ -56,7 +56,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-model = GoogleGenerativeAI(model='gemini-helium')
+model = GoogleGenerativeAI(model='gemini-2.5-flash')
 
 # Header
 st.markdown("""
