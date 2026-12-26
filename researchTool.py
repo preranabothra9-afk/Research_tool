@@ -1,4 +1,4 @@
-from langchain_google_genai import GoogleGenerativeAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 from dotenv import load_dotenv
 import streamlit as st
 from langchain_core.prompts import PromptTemplate
@@ -56,7 +56,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-model = GoogleGenerativeAI(model='gemini-helium')
+model = ChatGoogleGenerativeAI(model='gemini-helium')
 
 # Header
 st.markdown("""
